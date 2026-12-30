@@ -1,0 +1,238 @@
+# paper-screen V2.0 default configuration
+
+credentials:
+  secrets_file: "~/.config/paper-screen/secrets.env"
+
+retrieval:
+  per_db_limit: 500
+  min_final_relevance: 60.0  # Default cutoff: keep all verified papers scoring >= 60.0
+  max_papers: 500            # Safety upper cap for score-based cutoff (override with --max-papers)
+  default_years: 20          # Round 0 default window (last 20 years)
+  biorxiv_recent_days: 180   # Direct api.biorxiv.org category=plant_biology sweep window
+  biorxiv_max_pages: 15      # Safety cap on recent bioRxiv pagination (100/page = 1,500 recent preprints)
+  wos_page_size: 50          # WoS Starter API max page size
+  pubmed_batch_size: 200     # NCBI efetch batch size
+  openalex_page_size: 200    # OpenAlex cursor page size
+
+snowball:
+  min_seeds: 5
+  max_seeds: 8
+  min_seed_relevance: 65.0
+  backward_no_year_floor: true
+  backward_max_refs: 600
+  forward_per_seed_limit: 60
+  min_relevance_score: 30.0
+  min_cocited_relevance_score: 20.0
+  cocitation_bonus: 12.0
+
+verification:
+  title_similarity_threshold: 88.0
+  year_tolerance: 1
+  require_author_match: true
+
+download:
+  enabled: false                # Default: skip auto-downloading PDFs; export all verified papers to references.ris for EndNote Find Full Text
+  preprint_fallback_mode: "B"   # Used only if --download-pdfs is explicitly enabled
+  concurrency: 3
+  timeout_seconds: 35
+  min_pdf_bytes: 15360          # 15 KB minimum valid PDF size
+  max_path_length: 180
+  user_agent: "paper-screen/2.0 (Plant Biology Academic Research Tool; respectful rate-limited client)"
+
+rate_limits_rps:
+  wos: 2.0
+  pubmed_no_key: 2.5
+  pubmed_with_key: 8.0
+  biorxiv: 1.5
+  europepmc: 4.0
+  openalex_no_key: 3.0
+  openalex_with_key: 10.0
+  crossref: 5.0
+  unpaywall: 4.0
+  pdf_download: 2.0
+
+plant_domain:
+  # User-curated 52 target journals for plant-domain journal bonus (exact normalized matching)
+  preferred_journals:
+    - Nature
+    - Science
+    - Cell
+    - PNAS
+    - Nature Communications
+    - Science Advances
+    - Advanced Science
+    - Nature Plants
+    - Molecular Plant
+    - The Plant Cell
+    - Annual Review of Plant Biology
+    - Trends in Plant Science
+    - Plant Physiology
+    - The Plant Journal
+    - New Phytologist
+    - Plant Biotechnology Journal
+    - Journal of Integrative Plant Biology
+    - Plant Communications
+    - Current Opinion in Plant Biology
+    - Horticulture Research
+    - Horticulture Advances
+    - Molecular Horticulture
+    - Horticultural Plant Journal
+    - Advanced Biotechnology
+    - aBIOTECH
+    - Plant Phenomics
+    - Medicinal Plant Biology
+    - Plant Diversity
+    - Vegetable Research
+    - Fruit Research
+    - Phytochemistry
+    - Phytomedicine
+    - Journal of Ethnopharmacology
+    - Industrial Crops and Products
+    - BMC Plant Biology
+    - Frontiers in Plant Science
+    - Journal of Experimental Botany
+    - Planta
+    - Plant Science
+    - Physiologia Plantarum
+    - Plant and Cell Physiology
+    - Plant Molecular Biology
+    - Theoretical and Applied Genetics
+    - Plant Genome
+    - International Journal of Molecular Sciences
+    - Plants
+    - Molecules
+    - Agronomy
+    - Biology
+    - Cells
+    - Scientific Reports
+    - PLOS ONE
+  # Canonical medicinal plant species automatically expanded when querying "medicinal plant(s)"
+  medicinal_plant_species:
+    - Salvia miltiorrhiza
+    - Panax ginseng
+    - Panax notoginseng
+    - Artemisia annua
+    - Glycyrrhiza uralensis
+    - Astragalus membranaceus
+    - Coptis chinensis
+    - Lonicera japonica
+    - Ginkgo biloba
+    - Taxus brevifolia
+    - Taxus chinensis
+    - Catharanthus roseus
+    - Papaver somniferum
+    - Cinchona pubescens
+    - Salix alba
+    - Digitalis purpurea
+    - Camptotheca acuminata
+    - Echinacea purpurea
+    - Hypericum perforatum
+    - Matricaria chamomilla
+    - Lavandula angustifolia
+    - Mentha piperita
+    - Curcuma longa
+    - Withania somnifera
+    - Aloe vera
+    - Zingiber officinale
+    - Allium sativum
+    - Lycium barbarum
+    - Cinnamomum cassia
+    - Dioscorea polystachya
+  # Default positive plant anchor signals for relevance scoring
+  positive_terms:
+    - plant
+    - plants
+    - botanical
+    - phyto
+    - arabidopsis
+    - rice
+    - oryza
+    - maize
+    - zea mays
+    - wheat
+    - triticum
+    - tobacco
+    - nicotiana
+    - tomato
+    - solanum
+    - salvia
+    - tanshinone
+    - catharanthus
+    - panax
+    - ginsenoside
+    - artemisia
+    - artemisinin
+    - taxus
+    - paclitaxel
+    - glycyrrhiza
+    - astragalus
+    - coptis
+    - berberine
+    - lonicera
+    - ginkgo
+    - papaver
+    - cinchona
+    - salix
+    - digitalis
+    - camptotheca
+    - echinacea
+    - hypericum
+    - matricaria
+    - lavandula
+    - mentha
+    - curcuma
+    - withania
+    - aloe
+    - zingiber
+    - allium
+    - lycium
+    - cinnamomum
+    - dioscorea
+    - lithospermum
+    - shikonin
+    - cannabis
+    - medicinal plant
+    - medicinal properties
+    - herbal
+    - secondary metabolite
+    - specialized metabolite
+    - alkaloid
+    - terpenoid
+    - diterpenoid
+    - flavonoid
+    - phenylpropanoid
+    - chloroplast
+    - vacuole
+    - tonoplast
+    - root
+    - periderm
+    - leaf
+    - stomatal
+    - xylem
+    - phloem
+    - trichome
+    - rhizosphere
+    - angiosperm
+    - bryophyte
+    - monocot
+    - dicot
+    - cultivar
+    - seedling
+    - germination
+    - photosynthesis
+    - phytohormone
+    - abscisic acid
+    - jasmonate
+    - salicylic acid
+    - auxin
+    - gibberellin
+    - cytokinin
+  # User-defined custom noise terms (empty by default for general Plant Science applicability).
+  # Add domain-specific noise terms here, or pass --noise-terms "term1,term2" / --noise-file path/to/noise.txt at runtime.
+  # Example:
+  # custom_noise_terms:
+  #   - breast cancer
+  #   - chemotherapy
+  #   - candida glabrata
+  #   - biofilm
+  custom_noise_terms: []
